@@ -1,5 +1,17 @@
 Welcome to the appsec-bot wiki!
 
+## Table of Contents
+- [System Architecture](#system-architecture-diagram)
+- [Component Descriptions](#component-descriptions)
+- [LLM Integration](#how-llm-integration-works)
+- [Polling Logic](#polling-logic-overview)
+- [Making It Public](#making-it-public-what-form-should-it-take)
+- [Design Tradeoffs](#design-tradeoffs-and-learnings)
+- [Challenges](#challenges)
+- [Enhancements](#enhancements-future-scope-or-next-steps)
+- [Improvements](#improvements)
+
+
 ## System architecture diagram (FastAPI + Jira + OpenAI interaction flow)
 <pre>
 +----------------+       +------------------+       +----------------+
@@ -68,6 +80,25 @@ Which LLM API is called and how the response is processed.
 * Checks for trigger keywords in recent comments
 * Posts LLM response if relevant and not already posted
 * If ticket is marked "fixed" in developer comment, transitions it to "In Testing"
+
+## Making It Public: What Form Should It Take?
+
+#### **As a Developer Tool / CLI Utility**
+- Can be provided as a script-based bot others can run.
+- They clone this repo, set credentials, and start polling their Jira.
+- Works great for AppSec teams in startups or small orgs.
+
+#### **As a Jira Extension / App**
+- Eventually, can convert this to a Jira Cloud App which could be:
+  - OAuth based
+  - Installable on the Atlassian Marketplace
+  - UI for managing logs and settings inside Jira
+
+#### **As a SaaS Integration (long-term)**
+- Host the service ourself.
+- Users register and link their Jira with tokens.
+- They get automated remediation + logs via a dashboard.
+
 
 ## Design Tradeoffs and Learnings
 * Why FastAPI?
